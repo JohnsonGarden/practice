@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Woman with a Parasol · Mobile APP Design Spec Board</title>
+  <style>
+    :root {
+      --sky-50: #F4FAFF;
+      --sky-100: #EAF6FF;
+      --sky-200: #D7ECF9;
+      --sky-300: #B8DBEC;
+      --sky-400: #8DBFD7;
+      --sky-500: #5F9EBE;
+
+      --cloud-0: #FFFFFF;
+      --cloud-50: #FBFAF6;
+      --cloud-100: #F3F0E7;
+      --cloud-200: #E8E2D3;
+      --cloud-300: #D8D1BF;
+
+      --sage-50: #F3F7F0;
+      --sage-100: #E6EFE0;
+      --sage-200: #CADDBF;
+      --sage-300: #A7C090;
+      --sage-400: #7FA069;
+      --sage-500: #5F7E4C;
+
+      --moss-500: #6A7A4C;
+      --moss-600: #4E5D38;
+      --butter-400: #E6C85B;
+      --butter-300: #F1D978;
+      --lilac-300: #B8A7D3;
+      --lilac-100: #EEE8F7;
+
+      --ink-900: #29323A;
+      --ink-700: #4D5963;
+      --ink-500: #79848E;
+      --ink-300: #B8C0C8;
+      --ink-100: #E8EDF1;
+
+      --danger: #C86B61;
+      --success: #6F9E73;
+      --warning: #D7A641;
+      --info: #5F9EBE;
+
+      --radius-xs: 8px;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-xl: 36px;
+      --radius-pill: 999px;
+
+      --shadow-soft: 0 20px 60px rgba(80, 101, 119, 0.14);
+      --shadow-card: 0 12px 32px rgba(80, 101, 119, 0.12);
+      --shadow-float: 0 32px 90px rgba(76, 94, 110, 0.20);
+
+      --font: "PingFang SC";
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: var(--font);
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 8% 4%, rgba(215, 236, 249, 0.9), transparent 34%),
+        radial-gradient(circle at 90% 8%, rgba(238, 232, 247, 0.85), transparent 28%),
+        radial-gradient(circle at 62% 90%, rgba(230, 239, 224, 0.9), transparent 35%),
+        linear-gradient(180deg, #F7FBFF 0%, #F9F8F2 46%, #F2F7EF 100%);
+      color: var(--ink-900);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.38;
+      background-image:
+        linear-gradient(rgba(255,255,255,.55) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.45) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 92%);
+    }
+
+    .board {
+      width: 2560px;
+      min-height: 3600px;
+      margin: 0 auto;
+      padding: 96px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: stretch;
+      margin-bottom: 56px;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(255,255,255,0.86);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(20px);
+    }
+
+    .hero-main {
+      padding: 64px;
+      min-height: 520px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(215,236,249,.65);
+      color: var(--sky-500);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: .05em;
+    }
+
+    .kicker-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--sage-400);
+      box-shadow: 0 0 0 7px rgba(127,160,105,.15);
+    }
+
+    h1 {
+      font-size: 92px;
+      line-height: 1.04;
+      letter-spacing: -0.06em;
+      margin: 40px 0 24px;
+      font-weight: 700;
+      max-width: 1080px;
+    }
+
+    .subtitle {
+      font-size: 30px;
+      line-height: 1.62;
+      color: var(--ink-700);
+      max-width: 960px;
+      margin: 0;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 18px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      border: 1px solid rgba(95,158,190,.22);
+      background: rgba(255,255,255,.72);
+      color: var(--ink-700);
+      border-radius: var(--radius-pill);
+      padding: 15px 22px;
+      font-size: 21px;
+      font-weight: 500;
+    }
+
+    .hero-visual {
+      padding: 40px;
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(215,236,249,.86), rgba(255,255,255,.55) 45%, rgba(230,239,224,.74)),
+        rgba(255,255,255,.55);
+    }
+
+    .painting-abstraction {
+      height: 100%;
+      min-height: 520px;
+      border-radius: 30px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 56% 12%, rgba(255,255,255,.86) 0 8%, transparent 9%),
+        radial-gradient(ellipse at 58% 28%, rgba(106,122,76,.65) 0 15%, transparent 16%),
+        radial-gradient(ellipse at 55% 48%, rgba(248,248,242,.98) 0 12%, transparent 13%),
+        radial-gradient(ellipse at 49% 65%, rgba(232,226,211,.92) 0 15%, transparent 16%),
+        radial-gradient(circle at 74% 76%, rgba(241,217,120,.75) 0 2.4%, transparent 2.6%),
+        radial-gradient(circle at 69% 78%, rgba(184,167,211,.55) 0 2.2%, transparent 2.5%),
+        radial-gradient(circle at 31% 82%, rgba(241,217,120,.65) 0 2%, transparent 2.2%),
+        linear-gradient(180deg, #D7ECF9 0%, #EAF6FF 38%, #DCEBD2 39%, #A7C090 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.65), var(--shadow-card);
+    }
+
+    .brush {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(1px);
+      opacity: .75;
+      transform: rotate(-12deg);
+    }
+
+    .brush.b1 { width: 340px; height: 24px; background: rgba(255,255,255,.85); left: 70px; top: 110px; }
+    .brush.b2 { width: 260px; height: 20px; background: rgba(141,191,215,.45); left: 360px; top: 150px; transform: rotate(9deg);}
+    .brush.b3 { width: 380px; height: 30px; background: rgba(167,192,144,.58); left: 80px; bottom: 94px; transform: rotate(18deg);}
+    .brush.b4 { width: 250px; height: 18px; background: rgba(241,217,120,.62); right: 70px; bottom: 135px; transform: rotate(-6deg);}
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .section-grid.three {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .section {
+      padding: 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    h2 {
+      font-size: 42px;
+      line-height: 1.18;
+      letter-spacing: -0.04em;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .section-label {
+      font-size: 18px;
+      color: var(--ink-500);
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(232,237,241,.62);
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .swatch {
+      min-height: 214px;
+      border-radius: 26px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.42);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .swatch::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.34), transparent 55%);
+      pointer-events: none;
+    }
+
+    .swatch-name {
+      font-size: 20px;
+      font-weight: 650;
+      position: relative;
+      z-index: 1;
+    }
+
+    .swatch-hex {
+      font-size: 18px;
+      font-weight: 500;
+      opacity: .72;
+      position: relative;
+      z-index: 1;
+    }
+
+    .on-dark {
+      color: white;
+    }
+
+    .tokens {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .token-card {
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(232,237,241,.86);
+      border-radius: 24px;
+      padding: 24px;
+      min-height: 118px;
+    }
+
+    .token-label {
+      font-size: 18px;
+      color: var(--ink-500);
+      margin-bottom: 12px;
+    }
+
+    .token-value {
+      font-size: 30px;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+    }
+
+    .type-scale {
+      display: grid;
+      gap: 18px;
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 220px 1fr 170px;
+      gap: 28px;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(184,192,200,.34);
+    }
+
+    .type-row:last-child {
+      border-bottom: 0;
+    }
+
+    .type-name {
+      font-size: 19px;
+      color: var(--ink-500);
+    }
+
+    .type-sample {
+      line-height: 1.14;
+      font-weight: 650;
+      letter-spacing: -0.04em;
+    }
+
+    .type-token {
+      font-size: 18px;
+      color: var(--ink-500);
+      text-align: right;
+    }
+
+    .spacing-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .space-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 90px;
+      gap: 20px;
+      align-items: center;
+      font-size: 20px;
+    }
+
+    .space-bar {
+      height: 28px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--sky-300), var(--sage-300));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.45);
+    }
+
+    .components {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .component-card {
+      background: rgba(255,255,255,.78);
+      border-radius: 28px;
+      padding: 26px;
+      border: 1px solid rgba(255,255,255,.86);
+      min-height: 218px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+    }
+
+    .component-name {
+      font-size: 18px;
+      color: var(--ink-500);
+      margin-bottom: 22px;
+    }
+
+    .button-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      height: 56px;
+      border-radius: 20px;
+      padding: 0 28px;
+      border: 0;
+      font-size: 18px;
+      font-weight: 650;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn.primary {
+      background: var(--sky-500);
+      color: white;
+      box-shadow: 0 12px 28px rgba(95,158,190,.28);
+    }
+
+    .btn.secondary {
+      background: var(--sage-100);
+      color: var(--moss-600);
+    }
+
+    .btn.ghost {
+      background: rgba(255,255,255,.72);
+      color: var(--ink-700);
+      border: 1px solid var(--ink-100);
+    }
+
+    .input {
+      width: 100%;
+      height: 62px;
+      border: 1px solid rgba(184,192,200,.52);
+      border-radius: 20px;
+      background: rgba(255,255,255,.78);
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+      gap: 14px;
+      color: var(--ink-500);
+      font-size: 18px;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      background: rgba(215,236,249,.72);
+      color: var(--sky-500);
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .chip.active {
+      background: var(--moss-500);
+      color: white;
+    }
+
+    .mini-card {
+      border-radius: 22px;
+      padding: 22px;
+      background: linear-gradient(135deg, rgba(234,246,255,.92), rgba(255,255,255,.74));
+      border: 1px solid rgba(255,255,255,.9);
+    }
+
+    .mini-card-title {
+      font-size: 21px;
+      font-weight: 650;
+      margin-bottom: 8px;
+    }
+
+    .mini-card-text {
+      font-size: 16px;
+      color: var(--ink-500);
+      line-height: 1.5;
+    }
+
+    .nav-demo {
+      height: 64px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.82);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      border: 1px solid rgba(232,237,241,.9);
+    }
+
+    .nav-item {
+      width: 46px;
+      height: 46px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      color: var(--ink-300);
+    }
+
+    .nav-item.active {
+      background: var(--sky-100);
+      color: var(--sky-500);
+    }
+
+    .icon {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .phones-wrap {
+      padding: 50px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .phone-copy h2 {
+      font-size: 54px;
+      margin-bottom: 24px;
+    }
+
+    .phone-copy p {
+      font-size: 24px;
+      line-height: 1.62;
+      color: var(--ink-700);
+      max-width: 780px;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .principle {
+      border-radius: 24px;
+      background: rgba(255,255,255,.66);
+      border: 1px solid rgba(232,237,241,.72);
+      padding: 24px;
+    }
+
+    .principle b {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .principle span {
+      display: block;
+      font-size: 17px;
+      color: var(--ink-500);
+      line-height: 1.5;
+    }
+
+    .phones {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .phone {
+      width: 390px;
+      height: 844px;
+      border-radius: 58px;
+      background: #101418;
+      padding: 12px;
+      box-shadow: var(--shadow-float);
+      position: relative;
+    }
+
+    .phone-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 48px;
+      overflow: hidden;
+      background: var(--sky-50);
+      position: relative;
+    }
+
+    .phone .status {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink-900);
+    }
+
+    .screen {
+      padding: 8px 22px 20px;
+    }
+
+    .screen-title {
+      font-size: 34px;
+      line-height: 1.08;
+      letter-spacing: -0.05em;
+      font-weight: 700;
+      margin: 16px 0 18px;
+    }
+
+    .screen-sub {
+      color: var(--ink-500);
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .app-card {
+      border-radius: 28px;
+      padding: 20px;
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 10px 28px rgba(80,101,119,.12);
+      border: 1px solid rgba(255,255,255,.9);
+      margin-bottom: 16px;
+    }
+
+    .weather {
+      background:
+        radial-gradient(circle at 75% 16%, rgba(255,255,255,.95) 0 18%, transparent 19%),
+        linear-gradient(135deg, var(--sky-200), var(--sky-50) 56%, var(--sage-100));
+      min-height: 168px;
+    }
+
+    .weather h3,
+    .app-card h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      letter-spacing: -0.03em;
+    }
+
+    .weather .big {
+      font-size: 54px;
+      font-weight: 700;
+      letter-spacing: -0.08em;
+      margin-top: 16px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(184,192,200,.26);
+    }
+
+    .list-item:last-child { border-bottom: 0; }
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--butter-300), var(--sage-300));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 700;
+    }
+
+    .li-text b {
+      font-size: 17px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .li-text span {
+      font-size: 13px;
+      color: var(--ink-500);
+    }
+
+    .phone-tab {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      height: 74px;
+      border-radius: 28px;
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,.9);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      box-shadow: 0 14px 30px rgba(80,101,119,.12);
+    }
+
+    .phone-tab .nav-item {
+      width: 50px;
+      height: 50px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .metric {
+      height: 106px;
+      border-radius: 24px;
+      padding: 17px;
+      background: rgba(255,255,255,.66);
+    }
+
+    .metric span {
+      font-size: 12px;
+      color: var(--ink-500);
+    }
+
+    .metric b {
+      display: block;
+      font-size: 28px;
+      letter-spacing: -0.06em;
+      margin-top: 8px;
+    }
+
+    .action-main {
+      height: 62px;
+      border-radius: 22px;
+      background: var(--sky-500);
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 32px rgba(95,158,190,.3);
+      margin: 18px 0 16px;
+    }
+
+    .sheet {
+      margin-top: 26px;
+      background: rgba(255,255,255,.88);
+      border-radius: 34px 34px 0 0;
+      min-height: 370px;
+      padding: 24px 22px;
+      box-shadow: 0 -12px 36px rgba(80,101,119,.12);
+    }
+
+    .grabber {
+      width: 54px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--ink-100);
+      margin: 0 auto 22px;
+    }
+
+    .progress {
+      height: 12px;
+      border-radius: 99px;
+      background: var(--ink-100);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 68%;
+      background: linear-gradient(90deg, var(--sky-400), var(--sage-400));
+      border-radius: inherit;
+    }
+
+    .usage {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .usage-card {
+      min-height: 220px;
+      background: rgba(255,255,255,.72);
+      border-radius: 30px;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.88);
+    }
+
+    .usage-no {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--sky-100);
+      color: var(--sky-500);
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .usage-card h3 {
+      font-size: 25px;
+      margin: 0 0 12px;
+      letter-spacing: -0.04em;
+    }
+
+    .usage-card p {
+      color: var(--ink-500);
+      font-size: 18px;
+      line-height: 1.56;
+      margin: 0;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding: 42px 48px;
+      border-radius: var(--radius-xl);
+      background: rgba(41,50,58,.88);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .footer h2 {
+      color: white;
+      font-size: 34px;
+    }
+
+    .footer p {
+      color: rgba(255,255,255,.68);
+      font-size: 19px;
+      line-height: 1.55;
+      max-width: 1060px;
+      margin: 10px 0 0;
+    }
+
+    .footer-code {
+      font-size: 20px;
+      color: rgba(255,255,255,.82);
+      white-space: nowrap;
+      padding: 18px 24px;
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    @media (max-width: 900px) {
+      .board {
+        width: 100%;
+        min-height: auto;
+        padding: 24px;
+      }
+
+      .hero,
+      .section-grid,
+      .section-grid.three,
+      .phones-wrap,
+      .usage {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      .subtitle {
+        font-size: 18px;
+      }
+
+      .palette,
+      .components,
+      .tokens,
+      .principles {
+        grid-template-columns: 1fr;
+      }
+
+      .phones {
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding-bottom: 18px;
+      }
+
+      .phone {
+        flex: 0 0 auto;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <section class="hero">
+      <div class="panel hero-main">
+        <div class="kicker"><span class="kicker-dot"></span> MOBILE APP DESIGN SYSTEM</div>
+        <h1>Woman with a Parasol<br/>手机 APP 设计规范画板</h1>
+        <p class="subtitle">从莫奈《撑阳伞的女人》中提取“晴空蓝、云白、草地鼠尾草绿、苔绿色阳伞、奶油黄光点、浅紫花影”，转译为轻盈、清新、低负担的移动端产品视觉语言。</p>
+        <div class="meta-row">
+          <div class="meta-pill">字体：PingFang SC</div>
+          <div class="meta-pill">基准设备：390 × 844</div>
+          <div class="meta-pill">栅格：4pt / 8pt</div>
+          <div class="meta-pill">风格：Light · Fresh · Soft</div>
+        </div>
+      </div>
+
+      <div class="panel hero-visual">
+        <div class="painting-abstraction">
+          <div class="brush b1"></div>
+          <div class="brush b2"></div>
+          <div class="brush b3"></div>
+          <div class="brush b4"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-grid">
+      <div class="panel section">
+        <div class="section-title">
+          <h2>01. 颜色系统</h2>
+          <div class="section-label">Color Tokens</div>
+        </div>
+        <div class="palette">
+          <div class="swatch" style="background:var(--sky-50);">
+            <div class="swatch-name">Sky 50</div><div class="swatch-hex">#F4FAFF</div>
+          </div>
+          <div class="swatch" style="background:var(--sky-200);">
+            <div class="swatch-name">Sky 200</div><div class="swatch-hex">#D7ECF9</div>
+          </div>
+          <div class="swatch" style="background:var(--sky-500);">
+            <div class="swatch-name on-dark">Primary Sky</div><div class="swatch-hex on-dark">#5F9EBE</div>
+          </div>
+          <div class="swatch" style="background:var(--cloud-50);">
+            <div class="swatch-name">Cloud White</div><div class="swatch-hex">#FBFAF6</div>
+          </div>
+          <div class="swatch" style="background:var(--cloud-200);">
+            <div class="swatch-name">Dress Gray</div><div class="swatch-hex">#E8E2D3</div>
+          </div>
+          <div class="swatch" style="background:var(--sage-100);">
+            <div class="swatch-name">Sage 100</div><div class="swatch-hex">#E6EFE0</div>
+          </div>
+          <div class="swatch" style="background:var(--sage-400);">
+            <div class="swatch-name on-dark">Grass Sage</div><div class="swatch-hex on-dark">#7FA069</div>
+          </div>
+          <div class="swatch" style="background:var(--moss-600);">
+            <div class="swatch-name on-dark">Parasol Moss</div><div class="swatch-hex on-dark">#4E5D38</div>
+          </div>
+          <div class="swatch" style="background:var(--butter-300);">
+            <div class="swatch-name">Butter Light</div><div class="swatch-hex">#F1D978</div>
+          </div>
+          <div class="swatch" style="background:var(--lilac-100);">
+            <div class="swatch-name">Lilac Mist</div><div class="swatch-hex">#EEE8F7</div>
+          </div>
+          <div class="swatch" style="background:var(--ink-900);">
+            <div class="swatch-name on-dark">Ink 900</div><div class="swatch-hex on-dark">#29323A</div>
+          </div>
+          <div class="swatch" style="background:var(--ink-100);">
+            <div class="swatch-name">Line 100</div><div class="swatch-hex">#E8EDF1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel section">
+        <div class="section-title">
+          <h2>02. 语义色与使用比例</h2>
+          <div class="section-label">Semantic</div>
+        </div>
+        <div class="tokens">
+          <div class="token-card"><div class="token-label">主按钮 / 主操作</div><div class="token-value" style="color:var(--sky-500);">Primary #5F9EBE</div></div>
+          <div class="token-card"><div class="token-label">辅助操作 / 轻标签</div><div class="token-value" style="color:var(--sage-400);">Secondary #7FA069</div></div>
+          <div class="token-card"><div class="token-label">大面积背景</div><div class="token-value">Surface #F4FAFF</div></div>
+          <div class="token-card"><div class="token-label">卡片 / 浮层</div><div class="token-value">Card rgba(255,255,255,.78)</div></div>
+          <div class="token-card"><div class="token-label">强调 / 小面积点缀</div><div class="token-value" style="color:var(--warning);">Accent #F1D978</div></div>
+          <div class="token-card"><div class="token-label">信息提示</div><div class="token-value" style="color:var(--info);">Info #5F9EBE</div></div>
+          <div class="token-card"><div class="token-label">成功状态</div><div class="token-value" style="color:var(--success);">Success #6F9E73</div></div>
+          <div class="token-card"><div class="token-label">危险状态</div><div class="token-value" style="color:var(--danger);">Danger #C86B61</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-grid">
+      <div class="panel section">
+        <div class="section-title">
+          <h2>03. 字体层级</h2>
+          <div class="section-label">PingFang SC</div>
+        </div>
+        <div class="type-scale">
+          <div class="type-row">
+            <div class="type-name">Display</div>
+            <div class="type-sample" style="font-size:42px;">轻盈的晴空感</div>
+            <div class="type-token">42 / 48 · 700</div>
+          </div>
+          <div class="type-row">
+            <div class="type-name">Large Title</div>
+            <div class="type-sample" style="font-size:34px;">今日灵感</div>
+            <div class="type-token">34 / 40 · 700</div>
+          </div>
+          <div class="type-row">
+            <div class="type-name">Title 1</div>
+            <div class="type-sample" style="font-size:28px;">自然、清新、陪伴</div>
+            <div class="type-token">28 / 34 · 650</div>
+          </div>
+          <div class="type-row">
+            <div class="type-name">Headline</div>
+            <div class="type-sample" style="font-size:20px;">柔和但清晰的操作入口</div>
+            <div class="type-token">20 / 26 · 650</div>
+          </div>
+          <div class="type-row">
+            <div class="type-name">Body</div>
+            <div class="type-sample" style="font-size:16px;font-weight:400;letter-spacing:0;">正文用于说明信息，保持足够行高与留白。</div>
+            <div class="type-token">16 / 24 · 400</div>
+          </div>
+          <div class="type-row">
+            <div class="type-name">Caption</div>
+            <div class="type-sample" style="font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--ink-500);">状态、注释、辅助说明</div>
+            <div class="type-token">12 / 18 · 500</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel section">
+        <div class="section-title">
+          <h2>04. 栅格、间距与圆角</h2>
+          <div class="section-label">Layout</div>
+        </div>
+        <div class="spacing-grid">
+          <div class="space-row"><b>4pt</b><div class="space-bar" style="width:24px;"></div><span>微间距</span></div>
+          <div class="space-row"><b>8pt</b><div class="space-bar" style="width:48px;"></div><span>基础</span></div>
+          <div class="space-row"><b>12pt</b><div class="space-bar" style="width:72px;"></div><span>组内</span></div>
+          <div class="space-row"><b>16pt</b><div class="space-bar" style="width:96px;"></div><span>卡片</span></div>
+          <div class="space-row"><b>24pt</b><div class="space-bar" style="width:144px;"></div><span>区块</span></div>
+          <div class="space-row"><b>32pt</b><div class="space-bar" style="width:192px;"></div><span>页面</span></div>
+          <div class="space-row"><b>48pt</b><div class="space-bar" style="width:288px;"></div><span>大段落</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:38px;">
+          <div class="token-card"><div class="token-label">XS</div><div class="token-value">8</div></div>
+          <div class="token-card"><div class="token-label">SM</div><div class="token-value">12</div></div>
+          <div class="token-card"><div class="token-label">MD</div><div class="token-value">18</div></div>
+          <div class="token-card"><div class="token-label">LG</div><div class="token-value">26</div></div>
+          <div class="token-card"><div class="token-label">XL</div><div class="token-value">36</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel section" style="margin-bottom:40px;">
+      <div class="section-title">
+        <h2>05. 移动端组件规范</h2>
+        <div class="section-label">Components</div>
+      </div>
+      <div class="components">
+        <div class="component-card">
+          <div class="component-name">Buttons · 触控高度 48–56px</div>
+          <div class="button-row">
+            <div class="btn primary">主操作</div>
+            <div class="btn secondary">次操作</div>
+            <div class="btn ghost">浅按钮</div>
+          </div>
+        </div>
+
+        <div class="component-card">
+          <div class="component-name">Search / Input · 圆角 20px</div>
+          <div class="input">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            搜索灵感、记录、作品
+          </div>
+        </div>
+
+        <div class="component-card">
+          <div class="component-name">Chips · 分类筛选</div>
+          <div class="chip-row">
+            <div class="chip active">全部</div>
+            <div class="chip">清新</div>
+            <div class="chip">自然</div>
+            <div class="chip">收藏</div>
+          </div>
+        </div>
+
+        <div class="component-card">
+          <div class="component-name">Card · 轻玻璃卡片</div>
+          <div class="mini-card">
+            <div class="mini-card-title">晨间光线</div>
+            <div class="mini-card-text">卡片使用白色 72–82% 透明度，配合柔和阴影与细描边。</div>
+          </div>
+        </div>
+
+        <div class="component-card">
+          <div class="component-name">Tab Bar · 5 项以内</div>
+          <div class="nav-demo">
+            <div class="nav-item active"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3z"/></svg></div>
+            <div class="nav-item"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+            <div class="nav-item"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+            <div class="nav-item"><svg class="icon" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></div>
+          </div>
+        </div>
+
+        <div class="component-card">
+          <div class="component-name">Icon · 24px / Stroke 2.2</div>
+          <div class="button-row" style="color:var(--sky-500);">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 12c3-6 13-6 16 0-3 6-13 6-16 0Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="m12 21-1.4-1.3C5.6 15.2 2 12 2 8.2A5.2 5.2 0 0 1 7.2 3c1.8 0 3.5.9 4.8 2.3A6.3 6.3 0 0 1 16.8 3 5.2 5.2 0 0 1 22 8.2c0 3.8-3.6 7-8.6 11.5L12 21z"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel phones-wrap" style="margin-bottom:40px;">
+      <div class="phone-copy">
+        <h2>06. APP 示例界面</h2>
+        <p>移动端落地时，避免把莫奈风格做成“复古油画皮肤”。更好的方式是提取画面里的高明度色彩、风感留白、自然透明层次，把它转成现代 iOS 风格的信息结构。</p>
+        <div class="principles">
+          <div class="principle"><b>浅背景优先</b><span>页面底色保持 Sky 50 / Cloud White，减少重色面积，只在主操作中使用蓝色。</span></div>
+          <div class="principle"><b>柔和层级</b><span>使用半透明白卡片、细描边、轻阴影，模仿阳光下的空气感。</span></div>
+          <div class="principle"><b>绿色克制</b><span>苔绿作为导航选中、标签和状态色，不作为大面积按钮主色。</span></div>
+          <div class="principle"><b>黄色点缀</b><span>奶油黄只用于通知、小徽标、收藏状态，避免变成儿童化。</span></div>
+        </div>
+      </div>
+
+      <div class="phones">
+        <div class="phone">
+          <div class="phone-inner">
+            <div class="status"><span>9:41</span><span>●●●</span></div>
+            <div class="screen">
+              <div class="screen-title">早安，今天适合散步</div>
+              <div class="screen-sub">轻风、晴空和新的灵感已经准备好。</div>
+              <div class="app-card weather">
+                <h3>今日状态</h3>
+                <div class="big">24°</div>
+                <div class="screen-sub">晴朗 · 草地微风 · 空气轻盈</div>
+              </div>
+              <div class="app-card">
+                <h3>推荐任务</h3>
+                <div class="list-item"><div class="avatar">晨</div><div class="li-text"><b>记录 3 分钟灵感</b><span>用浅色标签整理你的想法</span></div></div>
+                <div class="list-item"><div class="avatar" style="background:linear-gradient(135deg,var(--sky-300),var(--lilac-300));">光</div><div class="li-text"><b>整理今日收藏</b><span>4 条内容等待归档</span></div></div>
+              </div>
+            </div>
+            <div class="phone-tab">
+              <div class="nav-item active"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3z"/></svg></div>
+              <div class="nav-item"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+              <div class="nav-item"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+              <div class="nav-item"><svg class="icon" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone" style="transform:translateY(42px);">
+          <div class="phone-inner" style="background:linear-gradient(180deg,var(--sky-100),var(--cloud-50));">
+            <div class="status"><span>9:41</span><span>●●●</span></div>
+            <div class="screen">
+              <div class="screen-title">灵感花园</div>
+              <div class="input" style="height:52px;font-size:15px;margin-bottom:16px;">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                搜索收藏
+              </div>
+              <div class="chip-row" style="margin-bottom:18px;">
+                <div class="chip active">全部</div><div class="chip">自然</div><div class="chip">草地</div>
+              </div>
+              <div class="metric-grid">
+                <div class="metric"><span>本周记录</span><b>18</b></div>
+                <div class="metric"><span>完成率</span><b>86%</b></div>
+              </div>
+              <div class="action-main">新建记录</div>
+              <div class="app-card">
+                <h3>最近</h3>
+                <div class="list-item"><div class="avatar">伞</div><div class="li-text"><b>风里的轮廓</b><span>2 小时前更新</span></div></div>
+                <div class="list-item"><div class="avatar" style="background:linear-gradient(135deg,var(--sage-300),var(--moss-500));">草</div><div class="li-text"><b>草地配色</b><span>已加入素材库</span></div></div>
+              </div>
+            </div>
+            <div class="phone-tab">
+              <div class="nav-item"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3z"/></svg></div>
+              <div class="nav-item active"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+              <div class="nav-item"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+              <div class="nav-item"><svg class="icon" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone" style="transform:translateY(84px);">
+          <div class="phone-inner" style="background:var(--cloud-50);">
+            <div class="status"><span>9:41</span><span>●●●</span></div>
+            <div class="screen" style="padding-left:0;padding-right:0;padding-bottom:0;">
+              <div style="padding:8px 22px;">
+                <div class="screen-title">今日计划</div>
+                <div class="screen-sub">保持轻盈，只安排真正重要的事情。</div>
+              </div>
+              <div class="sheet">
+                <div class="grabber"></div>
+                <div class="app-card" style="box-shadow:none;background:var(--sky-50);">
+                  <h3>上午 · 灵感整理</h3>
+                  <div class="screen-sub">预计 25 分钟</div>
+                  <div class="progress"><span></span></div>
+                </div>
+                <div class="app-card" style="box-shadow:none;background:var(--sage-50);">
+                  <h3>下午 · 草图修改</h3>
+                  <div class="screen-sub">使用 Parasol 色板完成首屏</div>
+                </div>
+                <div class="app-card" style="box-shadow:none;background:var(--lilac-100);">
+                  <h3>晚上 · 回顾</h3>
+                  <div class="screen-sub">写下今天最轻松的瞬间</div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-tab">
+              <div class="nav-item"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3z"/></svg></div>
+              <div class="nav-item"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+              <div class="nav-item active"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+              <div class="nav-item"><svg class="icon" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel section" style="margin-bottom:40px;">
+      <div class="section-title">
+        <h2>07. 落地使用原则</h2>
+        <div class="section-label">Guidelines</div>
+      </div>
+      <div class="usage">
+        <div class="usage-card"><div class="usage-no">01</div><h3>主色不要过饱和</h3><p>Primary 使用低饱和晴空蓝，适合长期阅读与日常工具型 APP。</p></div>
+        <div class="usage-card"><div class="usage-no">02</div><h3>页面要有“风感”</h3><p>首屏留白至少 24px，卡片之间保持呼吸感，避免密集堆叠。</p></div>
+        <div class="usage-card"><div class="usage-no">03</div><h3>阴影轻而远</h3><p>使用大半径、低透明阴影，形成空气感，不做厚重投影。</p></div>
+        <div class="usage-card"><div class="usage-no">04</div><h3>绿色用于稳定</h3><p>Sage / Moss 适合作为已完成、选中态、自然分类，而非强转化按钮。</p></div>
+        <div class="usage-card"><div class="usage-no">05</div><h3>黄色只做光点</h3><p>Butter Yellow 限制在徽标、提示、收藏等小面积情绪点。</p></div>
+        <div class="usage-card"><div class="usage-no">06</div><h3>字体统一</h3><p>全局 font-family 使用 PingFang SC，字号层级通过大小与字重区分。</p></div>
+        <div class="usage-card"><div class="usage-no">07</div><h3>卡片透明度统一</h3><p>默认 Card 使用 white 72%–82%，深色文字保持 Ink 900/700。</p></div>
+        <div class="usage-card"><div class="usage-no">08</div><h3>适合内容型产品</h3><p>最适合日记、音频、灵感、健康、女性向生活方式与轻工具 APP。</p></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <h2>Parasol Mobile UI System</h2>
+        <p>基于《Woman with a Parasol》的视觉转译：明亮天空、自然草地、流动衣裙与微风感。建议用于清新、安静、陪伴型移动产品，不建议用于强销售、重金融、深色游戏类界面。</p>
+      </div>
+      <div class="footer-code">HTML · 2560px Board · PingFang SC</div>
+    </footer>
+  </main>
+</body>
+</html>
